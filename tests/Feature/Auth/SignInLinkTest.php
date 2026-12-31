@@ -37,6 +37,24 @@ class SignInLinkTest extends TestCase
         $this->actingAs(User::factory()->create())->get('/')->assertRedirect('/today');
     }
 
+    public function test_the_emailed_link_ignores_a_forged_host(): void
+    {
+        config(['app.url' => 'https://ebb.example.com']);
+        $user = User::factory()->create();
+        Notification::fake();
+
+        $this->withHeaders(['X-Forwarded-Host' => 'evil.example'])->post('http://evil.example/sign-in', ['email' => $user->email]);
+
+        Notification::assertSentTo($user, SignInLink::class, fn (SignInLink $n) => $n->toMail($user)->actionUrl === "https://ebb.example.com/sign-in/{$n->token}");
+    }
+
+    public function test_pages_behind_an_https_proxy_link_to_https(): void
+    {
+        $location = $this->get('/today', ['X-Forwarded-Proto' => 'https'])->headers->get('Location');
+
+        $this->assertStringStartsWith('https://', $location);
+    }
+
     public function test_a_known_email_gets_a_link_that_signs_in_once(): void
     {
         $user = User::factory()->create(['email' => 'sam@example.com']);

@@ -1,12 +1,11 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "jez500/ebb",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
+    "description": "A self-hosted cycle tracker.",
     "license": "MIT",
     "require": {
-        "php": "^8.3",
+        "php": "^8.4",
         "inertiajs/inertia-laravel": "^3.8",
         "laravel/framework": "^13.17",
         "laravel/tinker": "^3.0"
@@ -45,6 +44,11 @@
         "dev": [
             "Composer\\Config::disableProcessTimeout",
             "@php artisan dev"
+        ],
+        "ci:check": [
+            "vendor/bin/pint --test",
+            "npm run types:check",
+            "@test"
         ],
         "test": [
             "@php artisan config:clear --ansi @no_additional_args",

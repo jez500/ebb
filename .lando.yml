@@ -1,0 +1,81 @@
+name: ebb
+
+# There is no recipe on purpose. The `laravel` recipe always adds a database
+# server, and Ebb uses SQLite.
+
+services:
+    appserver:
+        type: php:8.5
+        # `via: nginx` starts a second container that cannot reach PHP on Docker 29.
+        via: apache
+        webroot: public
+        composer_version: '2'
+        xdebug: false
+
+        # Browsers always use HTTPS for *.lndo.site, so the proxy needs a certificate.
+        ssl: true
+
+        build_as_root:
+            - curl -fsSL https://deb.nodesource.com/setup_24.x | bash -
+            - apt-get install -y nodejs
+
+        build:
+            - composer install
+            - npm install
+
+        overrides:
+            environment:
+                # Real environment variables win over .env, so host and Lando can share one .env.
+                APP_URL: 'https://ebb.lndo.site'
+                # The address where the browser finds the Vite dev server. vite.config.ts reads it.
+                VITE_DEV_SERVER_ORIGIN: 'http://localhost:5373'
+            ports:
+                # 5373, because other Lando projects often use 5173 and 5273.
+                - '5373:5373'
+
+proxy:
+    appserver:
+        - ebb.lndo.site
+
+tooling:
+    artisan:
+        service: appserver
+        cmd: php artisan
+        description: Run an artisan command
+    composer:
+        service: appserver
+        description: Run a composer command
+    npm:
+        service: appserver
+        description: Run an npm command
+    npx:
+        service: appserver
+        description: Run an npx command
+    node:
+        service: appserver
+        description: Run a node command
+    vite:
+        service: appserver
+        cmd: npm run dev
+        description: Start the Vite dev server with HMR
+    test:
+        service: appserver
+        cmd: php artisan test --compact
+        description: Run the tests
+    check:
+        service: appserver
+        cmd: composer ci:check
+        description: Run every check that CI runs
+    pint:
+        service: appserver
+        cmd: vendor/bin/pint
+        description: Fix PHP code style
+    setup:
+        service: appserver
+        description: Prepare a fresh checkout (env, key, database, assets)
+        cmd:
+            - php -r "file_exists('.env') || copy('.env.example', '.env');"
+            - grep -q '^APP_KEY=base64' .env || php artisan key:generate --force
+            - php -r "touch('database/database.sqlite');"
+            - php artisan migrate --force
+            - npm run build

@@ -1,0 +1,51 @@
+# Ebb, self-hosted. The README has the steps.
+#
+# Both services run the same image and share the SQLite file in the `ebb-data` volume.
+
+x-ebb: &ebb
+    image: jez500/ebb:latest
+    # To build from a checkout, replace the line above with:
+    # build: .
+    restart: unless-stopped
+    environment:
+        APP_NAME: ${APP_NAME:-Ebb}
+        APP_KEY: ${APP_KEY:?Run "docker run --rm jez500/ebb php artisan key:generate --show" and set APP_KEY in .env}
+        # Links in emails use this address, so it must be the one people open.
+        APP_URL: ${APP_URL:-http://localhost:8080}
+        TRUSTED_PROXIES: ${TRUSTED_PROXIES:-*}
+
+        SESSION_DRIVER: database
+        CACHE_STORE: database
+        QUEUE_CONNECTION: sync
+
+        # With `log`, sign-in links go to the container log and nobody gets an email.
+        MAIL_MAILER: ${MAIL_MAILER:-log}
+        MAIL_SCHEME: ${MAIL_SCHEME:-smtp}
+        MAIL_HOST: ${MAIL_HOST:-}
+        MAIL_PORT: ${MAIL_PORT:-587}
+        MAIL_USERNAME: ${MAIL_USERNAME:-}
+        MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+        MAIL_FROM_ADDRESS: ${MAIL_FROM_ADDRESS:-hello@example.com}
+        MAIL_FROM_NAME: ${APP_NAME:-Ebb}
+    volumes:
+        - ebb-data:/app/database/data
+
+services:
+    app:
+        <<: *ebb
+        ports:
+            - '${APP_PORT:-8080}:8080'
+
+    # Sends the reminders and deletes expired sign-in links.
+    scheduler:
+        <<: *ebb
+        command: ['php', 'artisan', 'schedule:work']
+        # The image's health check asks the web server, which does not run here.
+        healthcheck:
+            disable: true
+        depends_on:
+            app:
+                condition: service_healthy
+
+volumes:
+    ebb-data:
