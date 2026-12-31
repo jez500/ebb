@@ -2,7 +2,7 @@
 
 ![Docker image](https://img.shields.io/docker/v/jez500/ebb?label=docker&sort=semver)
 
-A cycle tracker that you host yourself. It runs in a container and keeps everything in one SQLite file. People sign in with a one-time link that Ebb emails to them, so there are no passwords.
+A cycle tracker that you host yourself. It runs in a container and keeps everything in one SQLite file, or in MySQL if you prefer. People sign in with a one-time link that Ebb emails to them, so there are no passwords.
 
 - **Log a day or a whole period:** flow, pain, symptoms, moods and notes.
 - **See what is likely:** the next period and the fertile window, estimated from logged periods. The fertile window is an estimate. Do not use it as contraception.
@@ -49,9 +49,23 @@ Set these in `.env`, then run `docker compose up -d` again.
 
 The container serves plain HTTP. For HTTPS, put it behind a reverse proxy that sends `X-Forwarded-Proto`, and set `APP_URL` to the public address.
 
+### Use MySQL
+
+SQLite is the default. To use a MySQL server that you already have, create an empty database and set these in `.env`:
+
+```sh
+DB_CONNECTION=mysql
+DB_HOST=mysql.example.com
+DB_DATABASE=ebb
+DB_USERNAME=ebb
+DB_PASSWORD=secret
+```
+
+The containers must be able to reach `DB_HOST`. Ebb creates its tables when it starts. It does not copy data from SQLite, so export to CSV first and import the file afterwards.
+
 ### Back up and update
 
-The data is in the `ebb-data` volume. Stop Ebb before you copy the file, so that the copy is complete.
+With SQLite, the data is in the `ebb-data` volume. Stop Ebb before you copy the file, so that the copy is complete.
 
 ```sh
 # Back up

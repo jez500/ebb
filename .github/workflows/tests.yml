@@ -81,3 +81,8 @@ jobs:
           echo "The image did not answer in time." >&2
           docker logs ebb-ci
           exit 1
+
+      - name: Check that the image has the database drivers
+        run: |
+          docker run --rm ebb:ci php -m | grep -x pdo_sqlite
+          docker run --rm ebb:ci php -m | grep -x pdo_mysql

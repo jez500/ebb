@@ -1,6 +1,7 @@
 # Ebb, self-hosted. The README has the steps.
 #
 # Both services run the same image and share the SQLite file in the `ebb-data` volume.
+# To use MySQL instead, set the DB_* variables in .env.
 
 x-ebb: &ebb
     image: jez500/ebb:latest
@@ -13,6 +14,14 @@ x-ebb: &ebb
         # Links in emails use this address, so it must be the one people open.
         APP_URL: ${APP_URL:-http://localhost:8080}
         TRUSTED_PROXIES: ${TRUSTED_PROXIES:-*}
+
+        DB_CONNECTION: ${DB_CONNECTION:-sqlite}
+        DB_HOST: ${DB_HOST:-}
+        DB_PORT: ${DB_PORT:-3306}
+        # For SQLite, this is the path inside the container.
+        DB_DATABASE: ${DB_DATABASE:-/app/database/data/database.sqlite}
+        DB_USERNAME: ${DB_USERNAME:-}
+        DB_PASSWORD: ${DB_PASSWORD:-}
 
         SESSION_DRIVER: database
         CACHE_STORE: database

@@ -45,7 +45,7 @@ FROM dunglas/frankenphp:${FRANKENPHP_VERSION} AS runtime
 
 # The entrypoint uses su-exec to drop privileges after it fixes volume ownership.
 RUN apk add --no-cache su-exec \
-    && install-php-extensions opcache \
+    && install-php-extensions opcache pdo_mysql \
     && addgroup -g 1000 -S app \
     && adduser -u 1000 -S -G app app
 
