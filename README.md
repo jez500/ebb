@@ -49,6 +49,15 @@ Set these in `.env`, then run `docker compose up -d` again.
 
 The container serves plain HTTP. For HTTPS, put it behind a reverse proxy that sends `X-Forwarded-Proto`, and set `APP_URL` to the public address.
 
+### Install on a phone
+
+Phones can install Ebb as an app. Serve it over HTTPS and sign in first.
+
+- **Android (Chrome):** open the menu, then choose **Add to Home screen** or **Install app**.
+- **iPhone (Safari):** choose **Share**, then **Add to Home Screen**.
+
+Ebb still needs a connection to your server. It does not work offline. On an iPhone, sign-in links open in Safari and not in the installed app.
+
 ### Use MySQL
 
 SQLite is the default. To use a MySQL server that you already have, create an empty database and set these in `.env`:

@@ -14,7 +14,7 @@ const art = [2, 4, 5, 4, 3, 1, 0, 0, 0, 0, 0, 6, 6, 6, 6, 6, 6, 0, 0, 0, 0, 0, 0
 <template>
     <Head title="Know where you are in your cycle" />
     <div class="min-h-dvh bg-ink">
-        <div class="mx-auto flex min-h-dvh max-w-[480px] flex-col px-6 pt-10 pb-7 text-white">
+        <div class="mx-auto flex min-h-dvh max-w-[480px] flex-col px-6 pt-10 pb-safe-7 text-white">
             <div class="font-display text-[28px] font-bold">Ebb</div>
             <div aria-hidden="true" class="flex min-h-[220px] flex-1 items-end gap-[3px] pb-9">
                 <div v-for="(b, i) in art" :key="i" class="flex-1 rounded-md border-[1.5px]" :style="{ height: `${b.height}px`, background: b.background, borderColor: b.border }" />

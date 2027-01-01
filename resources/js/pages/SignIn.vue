@@ -7,7 +7,7 @@ const form = useForm({ email: '' });
 
 <template>
     <Head title="Sign in" />
-    <form class="mx-auto flex min-h-dvh max-w-[480px] flex-col px-5 pt-4 pb-6" @submit.prevent="form.post('/sign-in')">
+    <form class="mx-auto flex min-h-dvh max-w-[480px] flex-col px-5 pt-4 pb-safe-6" @submit.prevent="form.post('/sign-in')">
         <BackButton href="/" />
         <h1 class="mt-3.5 mb-2 font-display text-[32px] leading-[1.12] font-bold text-balance">Welcome back</h1>
         <p class="mb-[22px] text-[17px] text-pretty text-muted">We'll email you a link to sign in. There's no password to remember.</p>

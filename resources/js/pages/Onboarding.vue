@@ -64,7 +64,7 @@ function submit() {
 
 <template>
     <Head title="Get started" />
-    <div class="mx-auto flex min-h-dvh max-w-[480px] flex-col px-5 pt-4 pb-6">
+    <div class="mx-auto flex min-h-dvh max-w-[480px] flex-col px-5 pt-4 pb-safe-6">
         <div class="flex items-center justify-between">
             <BackButton v-if="step === 1" href="/" />
             <BackButton v-else @back="step = step === 3 ? 2 : 1" />

@@ -32,7 +32,7 @@ function undo() {
 </script>
 
 <template>
-    <div role="status" class="pointer-events-none fixed inset-x-0 z-50 mx-auto max-w-[480px] px-4" :style="{ bottom: raised ? '96px' : '24px' }">
+    <div role="status" class="pointer-events-none fixed inset-x-0 z-50 mx-auto max-w-[480px] px-4" :style="{ bottom: `calc(${raised ? 96 : 24}px + env(safe-area-inset-bottom))` }">
         <div
             v-if="toast"
             class="pointer-events-auto flex min-h-[52px] items-center gap-2 rounded-2xl bg-ink py-1 pr-1.5 pl-[18px] text-white shadow-[0_0_0_1.5px_var(--color-page),0_8px_24px_rgba(27,35,64,0.28)]"

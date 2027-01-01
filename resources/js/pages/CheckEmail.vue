@@ -7,7 +7,7 @@ defineProps<{ email: string }>();
 
 <template>
     <Head title="Check your email" />
-    <div class="mx-auto flex min-h-dvh max-w-[480px] flex-col px-5 pt-4 pb-6">
+    <div class="mx-auto flex min-h-dvh max-w-[480px] flex-col px-5 pt-4 pb-safe-6">
         <BackButton href="/sign-in" />
         <h1 class="mt-3.5 mb-2 font-display text-[32px] leading-[1.12] font-bold text-balance">Check your email</h1>
         <p class="mb-4 text-[17px] text-pretty text-muted">

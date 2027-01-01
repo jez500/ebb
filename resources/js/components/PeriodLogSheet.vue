@@ -146,7 +146,7 @@ function save() {
             </section>
         </div>
 
-        <div class="flex-none border-t border-line bg-white px-4 pt-3 pb-5">
+        <div class="flex-none border-t border-line bg-white px-4 pt-3 pb-safe-5">
             <p v-if="error" role="alert" class="mb-2 text-[15px] text-danger">{{ error }}</p>
             <button class="btn bg-ink text-white" :disabled="saving" @click="save">Save</button>
         </div>

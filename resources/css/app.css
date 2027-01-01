@@ -94,6 +94,11 @@
     color: var(--color-ink);
 }
 
+/* Bottom padding that also clears the home indicator when Ebb runs as an installed app. */
+@utility pb-safe-* {
+    padding-bottom: calc(--spacing(--value(integer)) + env(safe-area-inset-bottom));
+}
+
 @media print {
     .no-print {
         display: none !important;

@@ -7,7 +7,7 @@ const form = useForm({});
 
 <template>
     <Head title="Sign in" />
-    <div class="mx-auto flex min-h-dvh max-w-[480px] flex-col px-5 pt-[60px] pb-6">
+    <div class="mx-auto flex min-h-dvh max-w-[480px] flex-col px-5 pt-[60px] pb-safe-6">
         <div class="font-display text-[28px] font-bold">Ebb</div>
         <template v-if="valid">
             <h1 class="mt-10 mb-2 font-display text-[32px] leading-[1.12] font-bold text-balance">Sign in to Ebb</h1>

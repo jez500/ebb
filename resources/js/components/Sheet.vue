@@ -36,7 +36,7 @@ onBeforeUnmount(() => {
             </div>
             <div v-else class="relative flex h-dvh w-full max-w-[480px] flex-col justify-end">
                 <button aria-label="Close" tabindex="-1" class="absolute inset-0 bg-ink/55" @click="emit('close')" />
-                <div ref="panel" class="relative max-h-[92dvh] overflow-y-auto rounded-t-[28px] bg-white px-5 pt-[26px] pb-6">
+                <div ref="panel" class="relative max-h-[92dvh] overflow-y-auto rounded-t-[28px] bg-white px-5 pt-[26px] pb-safe-6">
                     <button aria-label="Close" class="icon-btn absolute top-[18px] right-3" @click="emit('close')">
                         <Icon name="close" />
                     </button>

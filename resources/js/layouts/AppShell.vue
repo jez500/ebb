@@ -23,14 +23,14 @@ function logToday() {
 
 <template>
     <div class="mx-auto flex min-h-dvh max-w-[480px] flex-col">
-        <main class="flex flex-1 flex-col gap-3 px-4 pt-5 pb-6" :class="tab ? 'pb-[104px]' : ''">
+        <main class="flex flex-1 flex-col gap-3 px-4 pt-5" :class="tab ? 'pb-safe-26' : 'pb-safe-6'">
             <slot />
         </main>
 
         <nav
             v-if="tab"
             aria-label="Main"
-            class="no-print fixed inset-x-0 bottom-0 z-30 mx-auto grid h-20 max-w-[480px] grid-cols-5 items-center border-t border-line bg-white px-2 pt-2 pb-3"
+            class="no-print fixed inset-x-0 bottom-0 z-30 mx-auto grid min-h-20 max-w-[480px] grid-cols-5 items-center border-t border-line bg-white px-2 pt-2 pb-safe-3"
         >
             <template v-for="(t, i) in tabs" :key="t.key">
                 <button v-if="i === 2" aria-label="Log today" class="flex size-14 items-center justify-self-center rounded-[28px] bg-ink text-white justify-center" @click="logToday">
