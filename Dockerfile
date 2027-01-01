@@ -28,7 +28,7 @@ RUN composer dump-autoload --no-dev --optimize --classmap-authoritative
 # --------------------------------------------------------------------------
 # Stage 2: front-end assets
 # --------------------------------------------------------------------------
-FROM node:24-alpine AS assets
+FROM node:26-alpine AS assets
 
 WORKDIR /app
 
